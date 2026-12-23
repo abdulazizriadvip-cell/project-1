@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+config.local.php
+*.log
+*.tmp
+*.bak
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db

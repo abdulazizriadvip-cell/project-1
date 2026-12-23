@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>رِفد | إدارة المخازن والمبيعات</title>
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+  <div id="login-screen" class="login-screen" hidden>
+    <form id="login-form" class="login-card">
+      <a class="brand brand-login" href="#" aria-label="رفد">
+        <span class="brand-mark">ر</span><span>رِفد<small>إدارة أعمالك بذكاء</small></span>
+      </a>
+      <h1>مرحبًا بعودتك</h1>
+      <p>سجّل الدخول إلى حساب نشاطك التجاري.</p>
+      <label>البريد الإلكتروني<input name="email" type="email" autocomplete="username" required></label>
+      <label>كلمة المرور<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="button button-primary button-wide" type="submit">تسجيل الدخول</button>
+      <p id="login-error" class="form-error" role="alert"></p>
+      <div class="login-divider"><span>أو</span></div>
+      <button id="demo-login" class="button button-demo button-wide" type="button">دخول للعرض التجريبي <span>↗</span></button>
+      <p class="demo-login-note">بيانات افتراضية للعرض فقط، ولا تحتاج إلى حساب.</p>
+    </form>
+  </div>
+
+  <div id="app-shell" class="app-shell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="dashboard">
+        <span class="brand-mark">ر</span><span>رِفد<small>إدارة أعمالك بذكاء</small></span>
+      </a>
+      <div class="workspace">
+        <span class="workspace-avatar">م</span>
+        <span><strong id="workspace-name">متجري</strong><small>المقر الرئيسي</small></span>
+        <span class="chevron">⌄</span>
+      </div>
+      <nav class="navigation" aria-label="القائمة الرئيسية">
+        <span class="nav-caption">القائمة الرئيسية</span>
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">◫</span>لوحة التحكم</button>
+        <button class="nav-item" data-page="products"><span class="nav-icon">▦</span>المنتجات <span id="nav-product-count" class="nav-count">—</span></button>
+        <button class="nav-item" data-page="sales"><span class="nav-icon">↗</span>المبيعات</button>
+        <button class="nav-item" data-page="purchases"><span class="nav-icon">↙</span>المشتريات</button>
+        <button class="nav-item" data-page="warehouses"><span class="nav-icon">▤</span>المخازن</button>
+        <span class="nav-caption nav-caption-spaced">إدارة النشاط</span>
+        <button class="nav-item" data-page="customers"><span class="nav-icon">♙</span>العملاء</button>
+        <button class="nav-item" data-page="suppliers"><span class="nav-icon">♧</span>الموردون</button>
+        <button class="nav-item" data-page="reports"><span class="nav-icon">▥</span>التقارير</button>
+        <button class="nav-item" data-page="users" id="users-nav"><span class="nav-icon">♙</span>المستخدمون</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-icon">?</span><strong>هل تحتاج إلى مساعدة؟</strong><small>فريقنا هنا لمساعدتك</small><a href="mailto:support@example.com">تواصل معنا <span>←</span></a></div>
+        <button class="profile-button" id="profile-button">
+          <span class="profile-avatar">م</span><span class="profile-copy"><strong id="user-name">مدير النظام</strong><small id="user-role">مدير النظام</small></span><span class="profile-menu">···</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div id="demo-banner" class="demo-banner" hidden><span class="demo-banner-icon">!</span><span><strong>وضع العرض التجريبي</strong><small>الأرقام والعمليات المعروضة افتراضية، ولن تُحفظ في قاعدة البيانات.</small></span><button id="exit-demo" type="button">إنهاء العرض ×</button></div>
+      <header class="topbar">
+        <div class="topbar-start">
+          <button class="icon-button mobile-menu" id="menu-button" aria-label="فتح القائمة">☰</button>
+          <div class="breadcrumb">الرئيسية <span>/</span> <strong id="breadcrumb-current">لوحة التحكم</strong></div>
+        </div>
+        <div class="topbar-actions">
+          <label class="date-filter"><span>◷</span><select id="date-range" aria-label="الفترة الزمنية"><option value="7">آخر 7 أيام</option><option value="30" selected>آخر 30 يومًا</option><option value="90">آخر 90 يومًا</option></select></label>
+          <button class="icon-button theme-toggle" id="theme-toggle" aria-label="تبديل الوضع الليلي">☾</button>
+          <button class="notification-button" id="notification-button" aria-label="التنبيهات">♧<i id="notification-dot"></i></button>
+          <span class="topbar-avatar">م</span>
+        </div>
+      </header>
+
+      <section id="page-dashboard" class="page-section">
+        <div class="page-heading">
+          <div><p class="eyebrow" id="today-label">نظرة عامة على نشاطك</p><h1>صباح الخير، <span id="greeting-name">مدير النظام</span> <span class="wave">✦</span></h1><p class="page-subtitle">إليك ملخص أداء نشاطك التجاري اليوم.</p></div>
+          <div class="heading-actions"><button class="button button-light" id="refresh-button"><span>⟳</span> تحديث البيانات</button><button class="button button-primary" id="new-sale-button"><span>＋</span> فاتورة بيع جديدة</button></div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>إجمالي المبيعات</span><span class="stat-icon icon-mint">↗</span></div><strong id="stat-sales" class="stat-value">—</strong><div class="stat-foot"><span class="muted">خلال الفترة المحددة</span><span id="stat-sales-change" class="trend neutral">—</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>صافي الربح التقديري</span><span class="stat-icon icon-lilac">⌁</span></div><strong id="stat-profit" class="stat-value">—</strong><div class="stat-foot"><span class="muted">بعد تكلفة البضاعة</span><span class="trend trend-positive">هامش إجمالي</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>قيمة البضائع في المخازن (بالتكلفة)</span><span class="stat-icon icon-blue">▦</span></div><strong id="stat-warehouse-value" class="stat-value">—</strong><div class="stat-foot"><span class="muted"><b id="stat-quantity">—</b> وحدة متوفرة</span><span class="trend neutral">في المخازن</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>المنتجات</span><span class="stat-icon icon-amber">▤</span></div><strong id="stat-products" class="stat-value">—</strong><div class="stat-foot"><span class="muted">منتج مسجل</span><span id="stat-low-stock" class="trend trend-warning">— منخفض</span></div></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel chart-panel">
+            <div class="panel-heading"><div><h2>نظرة عامة على الأداء</h2><p>المبيعات وصافي الربح خلال الفترة</p></div><div class="chart-legend"><span><i class="legend-sales"></i>المبيعات</span><span><i class="legend-profit"></i>الربح</span></div></div>
+            <div class="chart-wrap"><div class="chart-y-labels"><span>—</span><span>—</span><span>—</span><span>—</span></div><canvas id="sales-chart" aria-label="رسم بياني للمبيعات والأرباح"></canvas></div>
+            <div id="chart-x-labels" class="chart-x-labels"></div>
+          </article>
+          <article class="panel alerts-panel">
+            <div class="panel-heading"><div><h2>التنبيهات</h2><p>أمور تحتاج إلى انتباهك</p></div><span class="alert-counter" id="alert-count">0</span></div>
+            <div id="alerts-list" class="alerts-list"><div class="empty-state compact">جارٍ تحميل التنبيهات…</div></div>
+          </article>
+        </div>
+
+        <div class="dashboard-grid lower-grid">
+          <article class="panel table-panel">
+            <div class="panel-heading"><div><h2>أحدث المبيعات</h2><p>آخر الفواتير المسجلة في النظام</p></div><button class="text-button" data-page="sales">عرض الكل <span>←</span></button></div>
+            <div class="table-scroll"><table><thead><tr><th>رقم الفاتورة</th><th>العميل</th><th>التاريخ</th><th>طريقة الدفع</th><th>الإجمالي</th><th>الحالة</th></tr></thead><tbody id="recent-sales"></tbody></table></div>
+            <div id="sales-empty" class="empty-state" hidden>لا توجد مبيعات مسجلة بعد. ابدأ بإنشاء فاتورتك الأولى.</div>
+          </article>
+          <article class="panel table-panel low-stock-panel">
+            <div class="panel-heading"><div><h2>منتجات قاربت على النفاد</h2><p>منتجات وصلت إلى حد إعادة الطلب</p></div><button class="text-button" data-page="products">كل المنتجات <span>←</span></button></div>
+            <div id="low-stock-list" class="low-stock-list"></div>
+            <div id="low-stock-empty" class="empty-state" hidden>ممتاز! لا توجد منتجات قاربت على النفاد.</div>
+          </article>
+        </div>
+        <article class="panel smart-panel"><div class="panel-heading"><div><h2>مؤشرات ذكية</h2><p>توقعات مبنية على مبيعات آخر 90 يومًا</p></div><span class="stat-icon icon-lilac">✦</span></div><div id="smart-insights" class="smart-insights"><span>جارٍ تحليل البيانات…</span></div><p class="smart-disclaimer">التوقعات تقديرية وليست ضمانًا للطلب المستقبلي.</p></article>
+      </section>
+
+      <section id="page-products" class="page-section" hidden>
+        <div class="page-heading section-heading"><div><p class="eyebrow">إدارة الكتالوج</p><h1>المنتجات</h1><p class="page-subtitle">تابع منتجاتك وأسعارها ومستويات مخزونها.</p></div><button class="button button-primary" id="add-product-button"><span>＋</span> إضافة منتج</button></div>
+        <article class="panel table-panel full-panel"><div class="toolbar"><label class="search-box"><span>⌕</span><input id="product-search" type="search" placeholder="ابحث باسم المنتج أو الرمز..." aria-label="بحث في المنتجات"></label><select id="stock-filter" class="select-filter" aria-label="تصفية المنتجات حسب الكمية"><option value="all">كل المنتجات</option><option value="low">كمية منخفضة</option><option value="out">نفدت الكمية</option></select></div>
+          <div class="table-scroll"><table><thead><tr><th>المنتج</th><th>رمز المنتج</th><th>التصنيف</th><th>سعر التكلفة</th><th>سعر البيع</th><th>الكمية المتاحة</th><th>الحالة</th></tr></thead><tbody id="products-table"></tbody></table></div><div id="products-empty" class="empty-state" hidden>لا توجد منتجات مطابقة. أضف منتجًا جديدًا للبدء.</div>
+        </article>
+      </section>
+
+      <section id="page-sales" class="page-section" hidden>
+        <div class="page-heading section-heading"><div><p class="eyebrow">إدارة الفواتير</p><h1>المبيعات</h1><p class="page-subtitle">الفواتير المسجلة ومتابعة حالة تحصيلها.</p></div><button class="button button-primary" data-action="new-sale"><span>＋</span> فاتورة بيع جديدة</button></div>
+        <article class="panel table-panel full-panel"><div class="toolbar"><label class="search-box"><span>⌕</span><input id="sales-search" type="search" placeholder="ابحث برقم الفاتورة أو العميل..." aria-label="بحث في المبيعات"></label></div><div class="table-scroll"><table><thead><tr><th>رقم الفاتورة</th><th>العميل</th><th>التاريخ</th><th>طريقة الدفع</th><th>الإجمالي</th><th>المدفوع</th><th>الحالة</th></tr></thead><tbody id="sales-table"></tbody></table></div><div id="all-sales-empty" class="empty-state" hidden>لا توجد فواتير مسجلة.</div></article>
+      </section>
+
+      <section id="page-purchases" class="page-section placeholder-page" hidden><div class="page-heading section-heading"><div><p class="eyebrow">إدارة التوريد</p><h1>المشتريات</h1><p class="page-subtitle">تسجيل المشتريات ومتابعة فواتير الموردين.</p></div></div><article class="panel coming-soon"><span class="coming-icon">↙</span><h2>إدارة المشتريات</h2><p>هذه الوحدة ضمن مراحل التطوير التالية. يمكنك إدارة المنتجات والمبيعات والمخازن من الأقسام المتاحة.</p></article></section>
+      <section id="page-warehouses" class="page-section placeholder-page" hidden><div class="page-heading section-heading"><div><p class="eyebrow">متابعة الأرصدة</p><h1>المخازن</h1><p class="page-subtitle">متابعة المنتجات والكميات المتاحة في المخازن.</p></div></div><article class="panel coming-soon"><span class="coming-icon">▤</span><h2>إدارة المخازن والجرد</h2><p>تظهر كميات المنتجات المتاحة في قسم المنتجات. سجل الحركات والجرد متعدد المخازن ضمن مراحل التطوير التالية.</p></article></section>
+      <section id="page-customers" class="page-section placeholder-page" hidden><div class="page-heading section-heading"><div><p class="eyebrow">علاقات العملاء</p><h1>العملاء</h1><p class="page-subtitle">قاعدة بيانات عملائك وسجل مشترياتهم.</p></div></div><article class="panel coming-soon"><span class="coming-icon">♙</span><h2>إدارة العملاء</h2><p>تسجل الفواتير اسم العميل، ويمكن تطوير هذا القسم لعرض ملفات العملاء وكشوف الحساب.</p></article></section>
+      <section id="page-suppliers" class="page-section placeholder-page" hidden><div class="page-heading section-heading"><div><p class="eyebrow">إدارة الموردين</p><h1>الموردون</h1><p class="page-subtitle">بيانات الموردين وحساباتهم.</p></div></div><article class="panel coming-soon"><span class="coming-icon">♧</span><h2>إدارة الموردين</h2><p>أضف الموردين واربطهم بعمليات الشراء بعد تفعيل وحدة المشتريات.</p></article></section>
+      <section id="page-reports" class="page-section placeholder-page" hidden><div class="page-heading section-heading"><div><p class="eyebrow">تحليل الأداء</p><h1>التقارير</h1><p class="page-subtitle">مؤشرات مستخرجة من سجلات النظام الفعلية.</p></div></div><article class="panel coming-soon"><span class="coming-icon">▥</span><h2>التقارير المتقدمة</h2><p>يعرض ملخص لوحة التحكم بيانات المبيعات وكميات البضائع في المخازن. تقارير التصدير والتحليل التفصيلي قيد الاستكمال.</p></article></section>
+      <section id="page-users" class="page-section" hidden>
+        <div class="page-heading section-heading"><div><p class="eyebrow">إدارة الوصول</p><h1>المستخدمون</h1><p class="page-subtitle">أنشئ حسابات للفريق وحدد دور كل مستخدم.</p></div><button class="button button-primary" id="add-user-button"><span>＋</span> إضافة مستخدم</button></div>
+        <article class="panel table-panel full-panel"><div class="panel-heading"><div><h2>حسابات الفريق</h2><p>الحسابات النشطة والأدوار الممنوحة</p></div></div><div class="table-scroll"><table><thead><tr><th>الاسم</th><th>البريد الإلكتروني</th><th>الدور</th><th>تاريخ الإنشاء</th></tr></thead><tbody id="users-table"></tbody></table></div><div id="users-empty" class="empty-state" hidden>لا توجد حسابات مستخدمين.</div></article>
+      </section>
+
+      <footer class="page-footer"><span>رِفد لإدارة المخازن والمبيعات</span><span id="storage-note">بياناتك محفوظة بأمان</span></footer>
+    </main>
+  </div>
+
+  <dialog id="product-dialog" class="app-dialog">
+    <form id="product-form" method="dialog">
+      <div class="dialog-heading"><div><span class="eyebrow">كتالوج المنتجات</span><h2>إضافة منتج جديد</h2></div><button type="button" class="dialog-close" data-close="product-dialog" aria-label="إغلاق">×</button></div>
+      <div class="form-grid">
+        <label class="field-full">اسم المنتج<input name="name" required maxlength="160" placeholder="مثال: قهوة عربية"></label>
+        <label>رمز المنتج / SKU<input name="sku" maxlength="80" placeholder="مثال: COF-001"></label>
+        <label>التصنيف<input name="category" maxlength="100" placeholder="مثال: مشروبات"></label>
+        <label>سعر التكلفة<input name="cost_price" type="number" min="0" step="0.01" required></label>
+        <label>سعر البيع<input name="selling_price" type="number" min="0" step="0.01" required></label>
+        <label>الكمية الافتتاحية<input name="quantity" type="number" min="0" step="1" value="0" required></label>
+        <label>حد إعادة الطلب<input name="reorder_level" type="number" min="0" step="1" value="5" required></label>
+      </div>
+      <p class="dialog-error" id="product-error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" class="button button-light" data-close="product-dialog">إلغاء</button><button type="submit" class="button button-primary">حفظ المنتج</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="sale-dialog" class="app-dialog sale-dialog">
+    <form id="sale-form" method="dialog">
+      <div class="dialog-heading"><div><span class="eyebrow">عملية جديدة</span><h2>إنشاء فاتورة بيع</h2></div><button type="button" class="dialog-close" data-close="sale-dialog" aria-label="إغلاق">×</button></div>
+      <label class="field-full">اسم العميل (اختياري)<input name="customer_name" maxlength="160" placeholder="عميل نقدي"></label>
+      <div class="sale-items-heading"><strong>المنتجات</strong><button type="button" id="add-sale-item" class="text-button">＋ إضافة منتج</button></div>
+      <div id="sale-lines" class="sale-lines"></div>
+      <div class="sale-summary"><span>الإجمالي</span><strong id="sale-total">٠٫٠٠ ر.س</strong></div>
+      <div class="form-grid sale-payments"><label>طريقة الدفع<select name="payment_method"><option value="cash">نقدي</option><option value="bank_transfer">تحويل بنكي</option><option value="electronic">إلكتروني</option><option value="credit">آجل</option></select></label><label>المبلغ المدفوع<input name="amount_paid" type="number" min="0" step="0.01" value="0" required></label></div>
+      <p class="dialog-error" id="sale-error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" class="button button-light" data-close="sale-dialog">إلغاء</button><button type="submit" class="button button-primary">اعتماد الفاتورة</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="user-dialog" class="app-dialog">
+    <form id="user-form" method="dialog">
+      <div class="dialog-heading"><div><span class="eyebrow">حسابات الفريق</span><h2>إضافة مستخدم</h2></div><button type="button" class="dialog-close" data-close="user-dialog" aria-label="إغلاق">×</button></div>
+      <div class="form-grid">
+        <label class="field-full">الاسم الكامل<input name="name" required maxlength="160" autocomplete="name"></label>
+        <label class="field-full">البريد الإلكتروني<input name="email" type="email" required maxlength="190" autocomplete="email"></label>
+        <label class="field-full">كلمة المرور<input name="password" type="password" required minlength="12" maxlength="72" autocomplete="new-password"><small class="field-hint">12 محرفًا على الأقل. استخدم كلمة مرور قوية وفريدة؛ تغييرها من الموقع غير متاح حاليًا.</small></label>
+        <label class="field-full">الدور<select name="role" required><option value="warehouse_manager">مدير المخازن</option><option value="sales">موظف المبيعات</option><option value="purchasing">موظف المشتريات</option><option value="accountant">المحاسب</option></select></label>
+      </div>
+      <p class="dialog-error" id="user-error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" class="button button-light" data-close="user-dialog">إلغاء</button><button type="submit" class="button button-primary">إنشاء الحساب</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="JS/app.js" defer></script>
+</body>
+</html>

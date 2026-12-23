@@ -1,0 +1,9 @@
+Options -Indexes
+
+<FilesMatch "\.(sql|py)$">
+    Require all denied
+</FilesMatch>
+
+<Files "setup_admin.php">
+    Require all denied
+</Files>
