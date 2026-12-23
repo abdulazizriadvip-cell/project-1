@@ -790,6 +790,10 @@
   async function initialize() {
     bindEvents();
     if (localStorage.getItem("rifd-theme") === "dark") document.body.classList.add("dark");
+    if (new URLSearchParams(window.location.search).get("demo") === "1") {
+      startDemo();
+      return;
+    }
     if (window.location.protocol === "file:") {
       showLogin();
       return;
